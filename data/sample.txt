@@ -1,0 +1,40 @@
+Retrieval-Augmented Generation: A Short Primer
+
+Large language models are trained on a fixed snapshot of text and store what
+they learn in their parameters. This makes them fluent, but it also means they
+can confidently state things that are outdated or simply wrong — a failure mode
+usually called hallucination. Retrieval-augmented generation, or RAG, is a
+technique for reducing this problem by giving the model relevant source material
+at the moment it answers, rather than relying only on what it memorized during
+training.
+
+The core idea of RAG is a two-step pipeline: retrieve, then generate. When a
+user asks a question, the system first searches a collection of documents for
+passages that are likely to contain the answer. Those passages are then inserted
+into the prompt as context, and the language model is asked to answer using that
+context. Because the answer is built from retrieved text, the system can point
+back to its sources, which makes the output easier to verify and to trust.
+
+Retrieval usually depends on embeddings. An embedding model maps a piece of text
+to a vector of numbers so that passages with similar meaning end up close
+together in vector space. To answer a question, the system embeds the question,
+compares it against the embedded document passages using a similarity measure
+such as cosine similarity, and returns the closest matches. A simpler, older
+alternative is keyword search such as BM25, which ranks documents by term
+frequency and rarity; it is cheap and surprisingly strong on short,
+keyword-heavy queries.
+
+Before anything can be retrieved, long documents must be split into smaller
+pieces, a step called chunking. Chunks that are too large waste context and
+dilute the signal, while chunks that are too small lose the surrounding meaning
+a passage needs to make sense. A common compromise is a few hundred characters
+per chunk with a small overlap between neighboring chunks, so that a sentence
+sitting on a boundary is not cut in half and lost.
+
+RAG systems are evaluated in two separate parts, because they fail for different
+reasons. Retrieval quality asks whether the right passages were found at all,
+measured with metrics like recall and mean reciprocal rank. Answer quality asks
+whether the generated text is faithful to those passages and actually addresses
+the question. If the answer is wrong, separating these two measurements tells you
+whether to fix the retriever or the prompt. Citing sources in the final answer is
+what ties the two halves together and keeps the whole system honest.
