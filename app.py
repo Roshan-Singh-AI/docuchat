@@ -112,7 +112,7 @@ def main() -> None:
     st.header("2. Ask a question")
     question = st.text_input(
         "Your question about the document",
-        placeholder="e.g. What is retrieval-augmented generation?",
+        placeholder="e.g. What is the notice period for termination?",
     )
     k = st.slider("Chunks to retrieve (k)", min_value=1, max_value=8, value=4)
 

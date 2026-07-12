@@ -183,8 +183,9 @@ scores.
 ## What to be able to DO live (not just say)
 
 1. Run `PYTHONPATH=. python -m pytest tests/ -v` and explain one test.
-2. Run the app (`streamlit run app.py`), load the sample, ask a question, and
-   read an answer + its citations out loud.
+2. Run the app (`streamlit run app.py`), load the sample contract, ask a
+   question (e.g. *"What is the notice period for termination?"*), and read an
+   answer + its citations out loud.
 3. Open `chunker.py` and explain the sliding window + overlap on a tiny example.
 4. Open `index.py` and explain cosine similarity and why the vectors are
    normalized.

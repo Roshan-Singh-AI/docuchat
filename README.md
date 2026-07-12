@@ -1,8 +1,16 @@
-# DocuChat — Chat with your PDFs
+# DocuChat — Chat with your contracts (and any PDF)
 
-**Upload a PDF, ask a question, get an answer that's grounded in — and cited
-back to — the source text.** No "the AI said so, trust me": every answer points
-at the exact chunks it came from, so you can check it.
+**Upload a contract, ask "what's the notice period for termination?", and get an
+answer that's grounded in — and cited back to — the exact clause.** No "the AI
+said so, trust me": every answer points at the exact chunks it came from, so you
+(or your legal team) can check it against the source text.
+
+Contracts are the ideal use case: they're long, dense, and full of buried
+clauses — *"What are the payment terms?"*, *"What's the liability cap?"*, *"How
+much notice do I need to give to terminate?"* — that a person has to hunt for
+page by page. DocuChat turns that into a question. It works on any PDF/text, but
+the bundled sample is a **Master Services Agreement** so the demo reads like a
+real business use case.
 
 This is a deliberately *small, honest* RAG demo. It does one thing — question
 answering over a **single document** — and shows the whole pipeline in readable
@@ -77,9 +85,11 @@ streamlit run app.py
 Then in the browser:
 
 1. Pick a document in the sidebar — upload a PDF/.txt, or tick **"use the
-   bundled sample document"** to try it instantly.
-2. Type a question (e.g. *"What is chunking and why does overlap matter?"*).
-3. Read the answer, then expand the **Sources** to see the exact chunks it cited.
+   bundled sample document"** (a sample Master Services Agreement) to try it
+   instantly.
+2. Type a question (e.g. *"What is the notice period for termination?"* or
+   *"What are the payment terms?"*).
+3. Read the answer, then expand the **Sources** to see the exact clause it cited.
 
 **No Groq key?** It still runs — you'll get the top retrieved passages with a
 note that generation is disabled. Set a key to get a synthesized, cited answer:
@@ -97,6 +107,32 @@ with a question box and a **k** slider, then the **Answer** rendered as Markdown
 with inline citations like `[1]`, and a **Sources** section of expandable panels
 — one per retrieved chunk, each labeled with its citation number, chunk id,
 character span, and retrieval score.
+
+## Real data — CUAD contracts
+
+The repo ships a small **fictional** sample contract (`data/sample.txt`, a made-up
+Master Services Agreement between "Acme Corporation" and "Vendor Solutions LLC")
+so the demo runs with **zero setup and no downloads**. It is a sample, not legal
+advice.
+
+To try the pipeline on *real* contracts, DocuChat can ingest
+[**CUAD** — the Contract Understanding Atticus Dataset](https://huggingface.co/datasets/theatticusproject/cuad),
+the standard **public** dataset for contract understanding: ~500 real commercial
+contracts with expert legal annotations, released by
+[The Atticus Project](https://www.atticusprojectai.org/cuad) under CC-BY-4.0.
+
+```bash
+pip install '.[cuad]'                          # optional; pulls in `datasets`
+python scripts/load_cuad.py --count 3 --out-dir data/cuad
+```
+
+That writes a few genuine CUAD contracts out as `.txt` files (the same format
+the loader and the Streamlit uploader already accept); then upload one in the
+sidebar and ask it questions. Honest scope: this only **ingests CUAD contracts
+for Q&A** — it does not train or evaluate on CUAD's annotations, and the dataset
+files are **not** downloaded or committed by default (`data/cuad/` is
+gitignored). The `datasets` dependency and CUAD path are optional; nothing here
+is needed to run the demo or the (offline) tests.
 
 ## Configuration
 

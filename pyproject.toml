@@ -30,6 +30,12 @@ ui = [
 dev = [
     "pytest>=9",
 ]
+# Optional: load real contracts from the public CUAD dataset via
+# scripts/load_cuad.py. NOT needed to run the demo (fictional sample ships in
+# the repo) or the tests. Install: pip install '.[cuad]'
+cuad = [
+    "datasets>=3.0",
+]
 
 [build-system]
 requires = ["hatchling"]

@@ -9,6 +9,10 @@ uploads/
 !data/*.pdf
 data/uploads/
 
+# --- Downloaded datasets (CUAD contracts from scripts/load_cuad.py) ---
+# We ship only the small fictional data/sample.txt; never commit dataset files.
+data/cuad/
+
 # --- Python ---
 __pycache__/
 *.py[cod]

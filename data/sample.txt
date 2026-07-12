@@ -1,40 +1,99 @@
-Retrieval-Augmented Generation: A Short Primer
+MASTER SERVICES AGREEMENT
 
-Large language models are trained on a fixed snapshot of text and store what
-they learn in their parameters. This makes them fluent, but it also means they
-can confidently state things that are outdated or simply wrong — a failure mode
-usually called hallucination. Retrieval-augmented generation, or RAG, is a
-technique for reducing this problem by giving the model relevant source material
-at the moment it answers, rather than relying only on what it memorized during
-training.
+This Master Services Agreement ("Agreement") is a SAMPLE, fictional document
+provided for demonstration purposes only and does not constitute legal advice.
+It is entered into by and between Acme Corporation, a Delaware corporation
+("Client"), and Vendor Solutions LLC, a California limited liability company
+("Vendor"), effective as of January 1, 2026 (the "Effective Date").
 
-The core idea of RAG is a two-step pipeline: retrieve, then generate. When a
-user asks a question, the system first searches a collection of documents for
-passages that are likely to contain the answer. Those passages are then inserted
-into the prompt as context, and the language model is asked to answer using that
-context. Because the answer is built from retrieved text, the system can point
-back to its sources, which makes the output easier to verify and to trust.
+1. TERM AND TERMINATION
 
-Retrieval usually depends on embeddings. An embedding model maps a piece of text
-to a vector of numbers so that passages with similar meaning end up close
-together in vector space. To answer a question, the system embeds the question,
-compares it against the embedded document passages using a similarity measure
-such as cosine similarity, and returns the closest matches. A simpler, older
-alternative is keyword search such as BM25, which ranks documents by term
-frequency and rarity; it is cheap and surprisingly strong on short,
-keyword-heavy queries.
+The initial term of this Agreement is twenty-four (24) months from the Effective
+Date and shall automatically renew for successive twelve (12) month periods
+unless either party gives written notice of non-renewal at least sixty (60) days
+before the end of the then-current term. Either party may terminate this
+Agreement for convenience upon ninety (90) days prior written notice. Either
+party may terminate for cause if the other party materially breaches the
+Agreement and fails to cure such breach within thirty (30) days after receiving
+written notice describing the breach in reasonable detail. Upon termination,
+Vendor shall promptly return or destroy all Client materials and provide up to
+sixty (60) days of transition assistance at the then-current rates.
 
-Before anything can be retrieved, long documents must be split into smaller
-pieces, a step called chunking. Chunks that are too large waste context and
-dilute the signal, while chunks that are too small lose the surrounding meaning
-a passage needs to make sense. A common compromise is a few hundred characters
-per chunk with a small overlap between neighboring chunks, so that a sentence
-sitting on a boundary is not cut in half and lost.
+2. PAYMENT TERMS
 
-RAG systems are evaluated in two separate parts, because they fail for different
-reasons. Retrieval quality asks whether the right passages were found at all,
-measured with metrics like recall and mean reciprocal rank. Answer quality asks
-whether the generated text is faithful to those passages and actually addresses
-the question. If the answer is wrong, separating these two measurements tells you
-whether to fix the retriever or the prompt. Citing sources in the final answer is
-what ties the two halves together and keeps the whole system honest.
+Client shall pay Vendor the fees set forth in the applicable Statement of Work.
+Vendor will invoice Client monthly in arrears, and all undisputed invoices are
+due within thirty (30) days of the invoice date (Net 30). Late payments accrue
+interest at one and one-half percent (1.5%) per month, or the maximum rate
+permitted by law, whichever is lower. Fees are exclusive of applicable taxes.
+Client may dispute any invoice in good faith within fifteen (15) days of receipt,
+and the parties shall work together to resolve disputed amounts promptly. Vendor
+may increase recurring fees by no more than five percent (5%) per renewal term
+upon prior written notice.
+
+3. CONFIDENTIALITY
+
+Each party (the "Receiving Party") agrees to hold in confidence all non-public
+information disclosed by the other party (the "Disclosing Party") that is marked
+confidential or that a reasonable person would understand to be confidential
+("Confidential Information"). The Receiving Party shall use Confidential
+Information solely to perform its obligations under this Agreement and shall
+protect it using at least the same degree of care it uses for its own
+confidential information, but no less than a reasonable degree of care.
+Confidentiality obligations survive for three (3) years after termination, except
+that trade secrets remain protected for as long as they qualify as trade secrets
+under applicable law.
+
+4. LIABILITY AND INDEMNIFICATION
+
+Except for breaches of confidentiality, indemnification obligations, or a party's
+gross negligence or willful misconduct, neither party's aggregate liability under
+this Agreement shall exceed the total fees paid by Client to Vendor in the twelve
+(12) months preceding the event giving rise to the claim. Neither party shall be
+liable for indirect, incidental, consequential, special, or punitive damages,
+including lost profits, even if advised of the possibility of such damages.
+Vendor shall indemnify and defend Client against third-party claims arising from
+Vendor's infringement of intellectual property rights or Vendor's violation of
+applicable law in performing the Services.
+
+5. SERVICE LEVELS (SLA)
+
+Vendor shall make the hosted Services available at least ninety-nine and
+nine-tenths percent (99.9%) of the time during each calendar month, excluding
+scheduled maintenance windows communicated at least forty-eight (48) hours in
+advance. If monthly uptime falls below 99.9%, Client is entitled to service
+credits equal to ten percent (10%) of that month's fees for each full percentage
+point below the target, up to a maximum of fifty percent (50%) of monthly fees.
+Vendor shall respond to critical (Severity 1) support tickets within one (1) hour
+and shall resolve or provide a workaround within four (4) hours.
+
+6. INTELLECTUAL PROPERTY
+
+Each party retains all right, title, and interest in its pre-existing
+intellectual property. Vendor grants Client a non-exclusive, non-transferable
+license to use the Services during the Term. Any deliverables specifically
+created for Client and identified as "work product" in a Statement of Work shall
+be owned by Client upon full payment. Vendor retains ownership of its underlying
+tools, templates, and know-how, and may use anonymized, aggregated data derived
+from the Services to improve its offerings.
+
+7. GOVERNING LAW AND DISPUTE RESOLUTION
+
+This Agreement is governed by the laws of the State of Delaware, without regard
+to its conflict-of-laws principles. The parties shall attempt to resolve any
+dispute through good-faith negotiation between senior executives before pursuing
+litigation. Any unresolved dispute shall be brought exclusively in the state or
+federal courts located in Wilmington, Delaware, and each party consents to the
+personal jurisdiction of those courts.
+
+8. NOTICES
+
+All notices under this Agreement must be in writing and delivered by email with
+confirmation of receipt, or by nationally recognized overnight courier, to the
+addresses set forth on the signature page. Notices are deemed given one (1)
+business day after being sent by courier or upon confirmed email delivery. A
+party may update its notice address by giving notice in accordance with this
+section.
+
+IN WITNESS WHEREOF, the parties have executed this SAMPLE Agreement as of the
+Effective Date. This document is fictional and for demonstration only.
