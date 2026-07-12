@@ -1,0 +1,44 @@
+[project]
+name = "docuchat-pdf-rag"
+version = "0.1.0"
+description = "DocuChat — chat with your PDFs. A focused single-document RAG demo: chunk, embed, retrieve top-k, and answer WITH CITATIONS via Groq. Streamlit UI + a small, testable core library."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Roshan Singh" }]
+keywords = ["rag", "pdf", "retrieval", "citations", "llm", "groq", "streamlit", "genai"]
+
+# Core runtime deps — kept minimal. The core library + tests run on these alone.
+# (Embeddings and the Streamlit UI are optional extras below.)
+dependencies = [
+    "pypdf>=5.1",
+    "python-dotenv>=1.1",
+    "groq>=0.33",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+# Real semantic retrieval (local, no paid API). Install: pip install '.[embeddings]'
+embeddings = [
+    "sentence-transformers>=5.0",
+    "numpy>=2.1",
+]
+# The Streamlit web UI. Install: pip install '.[ui]'
+ui = [
+    "streamlit>=1.40",
+]
+dev = [
+    "pytest>=9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["docuchat"]
+
+[tool.pytest.ini_options]
+# So `pytest` finds the `docuchat` package without an editable install.
+pythonpath = ["."]
+testpaths = ["tests"]
